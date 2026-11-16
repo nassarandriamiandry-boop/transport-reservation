@@ -9,10 +9,10 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <!-- Bootstrap Icons -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="{{ asset('fontawesome/css/all.min.css') }}">
+
         <style>
-            /* ============================================
-               THEME & VARIABLES
-            ============================================ */
+
             :root {
                 --primary-gold: #ffd700;
                 --primary-gold-dim: rgba(255, 215, 0, 0.15);
@@ -798,10 +798,6 @@
 
         <div class="main-wrapper">
             <div class="container-custom">
-
-                <!-- ========================= -->
-                <!-- EN-TÊTE -->
-                <!-- ========================= -->
                 <div class="page-header">
                     <h1>
                         <i class="bi bi-ticket-perforated-fill"></i>
@@ -811,21 +807,12 @@
                     <div class="divider-stars">✦ ✦ ✦ ✦ ✦</div>
                 </div>
 
-                <!-- ========================= -->
-                <!-- FORMULAIRE PRINCIPAL -->
-                <!-- ========================= -->
                 <form action="{{ route('reservations.store') }}" method="POST" id="reservationForm" novalidate>
                     @csrf
                     <input type="hidden" name="trajet_id" value="{{ $trajet->id }}">
 
                     <div class="row g-4">
-
-                        <!-- ======================================== -->
-                        <!-- COLONNE GAUCHE : TRAJET + PLAN SIÈGES    -->
-                        <!-- ======================================== -->
                         <div class="col-lg-8">
-
-                            <!-- ---- CARTE TRAJET ---- -->
                             <div class="card-glass">
                                 <div class="card-title-custom">
                                     <i class="bi bi-bus-front-fill"></i>
@@ -855,7 +842,6 @@
                                 </div>
                             </div>
 
-                            <!-- ---- CARTE PLAN DES SIÈGES AVEC <details> ---- -->
                             <div class="card-glass">
                                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                                     <div class="card-title-custom mb-0">
@@ -872,7 +858,6 @@
                                     </span>
                                 </div>
 
-                                <!-- Balise details/summary native HTML5 -->
                                 <details class="seat-details">
                                     <summary>
                                         <span class="summary-icon-open"><i class="bi bi-chevron-down"></i></span>
@@ -882,21 +867,17 @@
                                         <span class="badge-count">{{ $selectedCount }}</span>
                                     </summary>
 
-                                    <!-- Contenu affiché lorsque details est ouvert -->
                                     <div class="seat-details-content">
                                         <div class="seat-map-wrapper">
-                                            <!-- Conducteur -->
                                             <div class="text-center">
                                                 <span class="driver-badge">
                                                     <i class="bi bi-person-fill"></i> Conducteur
                                                 </span>
                                             </div>
 
-                                            <!-- Grille des sièges -->
                                             <div class="seat-grid">
 
                                                 @php
-                                                    // Données simulées pour l'exemple
                                                     $reservedSeats = $placesReservees;
                                                     // Récupération des sièges sélectionnés depuis la session ou les anciennes valeurs
                                                     $selectedFromSession = session('selected_seats', []);
@@ -981,8 +962,6 @@
                                                 <i class="bi bi-exclamation-triangle-fill"></i>
                                                 Veuillez sélectionner au moins un siège.
                                             </div> --}}
-
-                                            <!-- Légende -->
                                             <div class="legend">
                                                 <span class="legend-item">
                                                     <span class="legend-dot available"></span>
@@ -1014,9 +993,6 @@
                             </div>
                         </div>
 
-                        <!-- ======================================== -->
-                        <!-- COLONNE DROITE : FORMULAIRE             -->
-                        <!-- ======================================== -->
                         <div class="col-lg-4">
                             <div class="form-card">
 
@@ -1025,7 +1001,6 @@
                                     Confirmer la réservation
                                 </div>
 
-                                <!-- Message d'erreur général -->
                                 @if($errors->any())
                                     <div class="alert alert-danger">
                                         <i class="bi bi-exclamation-triangle-fill"></i>
@@ -1038,7 +1013,6 @@
                                     </div>
                                 @endif
 
-                                <!-- Nombre de places -->
                                 <div class="form-floating-custom mb-3">
                                     <select class="form-control-custom" id="nombre_places" name="nombre_places">
                                         @for($i = 1; $i <= 6; $i++)
@@ -1050,7 +1024,6 @@
                                     </label>
                                 </div>
 
-                                <!-- Téléphone -->
                                 <div class="form-floating-custom mb-3">
                                     <input type="tel"
                                            class="form-control-custom"
@@ -1067,7 +1040,6 @@
                                     @enderror
                                 </div>
 
-                                <!-- Options -->
                                 <div class="mb-3">
                                     <div class="form-check-custom">
                                         <input type="checkbox" id="assurance" name="assurance" value="1" {{ old('assurance') ? 'checked' : '' }}>
@@ -1085,7 +1057,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Conditions -->
                                 <div class="form-check-custom mb-3">
                                     <input type="checkbox" id="terms" name="terms" value="1" required>
                                     <label for="terms">J'accepte les conditions générales</label>
@@ -1094,7 +1065,6 @@
                                     @enderror
                                 </div>
 
-                                <!-- Total estimé -->
                                 <div class="total-box">
                                     <span>Total estimé</span>
                                     <span class="total-price">
@@ -1107,7 +1077,6 @@
                                     </span>
                                 </div>
 
-                                <!-- Bouton réserver -->
                                 <button type="submit" class="btn-reserve">
                                     <i class="bi bi-check-circle-fill"></i>
                                     Réserver maintenant

@@ -4,10 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TransitGo · Réservation transport</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="{{ asset('fontawesome/css/all.min.css') }}">
     <script src="{{ asset('assets/sweatAlert/sweat.js') }}"></script>
     <style>
-        /* ===== RESET & BASE ===== */
         * {
             margin: 0;
             padding: 0;
@@ -25,7 +24,7 @@
             color: inherit;
         }
         .app {
-            max-width: 1300px;
+            max-width: 1450px;
             margin: 0 auto;
             padding: 0 2rem;
         }
@@ -135,7 +134,7 @@
             font-size: 2rem;
         }
         .logo span {
-            background: linear-gradient(135deg, #ffb400, #ffd700);
+            background: linear-gradient(135deg, #ffd900be, #ffd700);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -160,15 +159,15 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: linear-gradient(90deg, #ffb400, #ffd700);
+            background: linear-gradient(90deg, #0098ff, #ff9000);
             transition: width 0.3s ease;
         }
         .nav-links a:hover::after,
         .nav-links a.active::after {
             width: 100%;
         }
-        .nav-links a:hover,
-        .nav-links a.active {
+        .nav-links:hover,
+        .nav-links  {
             /* color: #ffd700; */
         }
         .btn-ghost {
@@ -186,7 +185,7 @@
             background: rgba(255, 180, 0, 0.15);
         }
         .btn-primary {
-            background: linear-gradient(135deg, #ffb400, #f59e00);
+            background: linear-gradient(135deg, #ffb300a9, #f59e00);
             border: none;
             color: #080c15;
             padding: 0.5rem 2rem;
@@ -232,7 +231,7 @@
             letter-spacing: -0.02em;
         }
         .hero-content h1 .highlight {
-            background: linear-gradient(135deg, #ffb400, #ffd700);
+            background: linear-gradient(135deg, #00e5ff, #ffd700);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -891,15 +890,47 @@
                 {{-- <a href="{{ route('reservation') }}">Réservation</a> --}}
                 <a href="{{ route('tarif') }}">Tarifs</a>
                 <a href="{{ route('trajets') }}">Trajets</a>
-                <a href="">Vehicule</a>
-                <a href="#">Notification</a>
+                <a href="{{ route('vehicules.index') }}">Vehicule</a>
+                <a href="{{ route('notifications.index') }}" style="position: relative;">
+
+                    Notifications
+
+                    @php
+                        $unreadNotifications = auth()->user()
+                            ? auth()->user()->unreadNotifications()->count()
+                            : 0;
+                    @endphp
+
+                    @if($unreadNotifications > 0)
+                        <span style="
+                            position: absolute;
+                            top: -8px;
+                            right: -12px;
+                            background: #dc3545;
+                            color: white;
+                            min-width: 20px;
+                            height: 20px;
+                            padding: 2px 6px;
+                            border-radius: 50px;
+                            font-size: 11px;
+                            font-weight: 700;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        ">
+                            {{ $unreadNotifications }}
+                        </span>
+                    @endif
+
+                </a>
             </nav>
             <div>
 
 
                 @guest
-                <a href="{{route('login')}}" class="btn-primary" style="margin-left:0.5rem;"><i class="bi bi-box-arrow-in-right"></i> Se connecter</a>
-
+                    <a href="{{ route('login') }}" class="btn-primary" style="margin-left:0.5rem;">
+                        <i class="fas fa-right-to-bracket"></i> Se connecter
+                    </a>
                 @endguest
 
                 @auth
@@ -932,7 +963,7 @@
                     </div>
                     <p style="max-width:300px;">Plateforme de réservation de transport. Voyagez sereinement avec des chauffeurs de confiance.</p>
                     <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.facebook.com"><i class="fab fa-facebook"></i></a>
                         <a href="#"><i class="fab fa-twitter"></i></a>
                         <a href="#"><i class="fab fa-instagram"></i></a>
                         <a href="#"><i class="fab fa-linkedin"></i></a>

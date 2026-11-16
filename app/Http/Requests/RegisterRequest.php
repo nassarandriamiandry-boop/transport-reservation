@@ -25,7 +25,7 @@ class RegisterRequest extends FormRequest
         return [
             "name" => "required|max:25|min:1",
             "firstname" => "required|max:25|min:1",
-            "email" => "required|email|max:255|unique:users,email",
+            "email" => "required|email:rfc,dns|max:255|unique:users,email",
             "password" => ["required", "string", "min:6", "confirmed"]
         ];
     }
@@ -39,7 +39,7 @@ class RegisterRequest extends FormRequest
            "firstname.max" => "Le prenom doit faire moins de 25 caractères",
            "firstname.min" => "Le prenom doit faire plus de 1 caractère",
            "email.required" => "L'email est obligatoire",
-           "email.email" => "L'email est invalide",
+           "email.email" => "L'adresse email est invalide ou son domaine n'existe pas",
            "email.unique" => "L'email est déjà utilisé",
            "password.required" => "Le mot de passe est obligatoire",
            "password.confirmed" => "Le mot de passe et le mot de passe de confirmation ne correspondent pas",

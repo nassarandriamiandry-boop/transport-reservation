@@ -6,16 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+
     public function up(): void
     {
         Schema::create('reservations', function (Blueprint $table) {
 
             $table->id();
 
-            // Relations
             $table->foreignId('user_id')
                 ->constrained()
                 ->onDelete('cascade');
@@ -25,14 +22,10 @@ return new class extends Migration
                 ->onDelete('cascade');
 
 
-            // Réservation
             $table->integer('nombre_places');
 
-            // Plusieurs sièges (A1,A2,B1...)
             $table->text('places');
 
-
-            // Informations complémentaires
             $table->string('telephone');
 
             $table->boolean('assurance')
@@ -41,13 +34,9 @@ return new class extends Migration
             $table->boolean('bagage')
                 ->default(false);
 
-
-            // Prix total
             $table->decimal('montant_total', 10, 2)
                 ->nullable();
 
-
-            // Statut
             $table->enum('status', [
                 'pending',
                 'confirmed',

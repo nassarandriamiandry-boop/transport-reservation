@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Reservation extends Model
 {
-   protected $fillable = [
+    protected $fillable = [
         'user_id',
         'trajet_id',
         'nombre_places',
@@ -16,17 +16,16 @@ class Reservation extends Model
         'bagage',
         'montant_total',
         'status',
+        'payment_status',
     ];
 
 
-    // Reservation appartient à un utilisateur
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
 
-    // Reservation appartient à un trajet
     public function trajet()
     {
         return $this->belongsTo(Trajet::class);

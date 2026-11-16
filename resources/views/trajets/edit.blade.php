@@ -1,3 +1,4 @@
+
 <x-dash-layout>
 
     <div class="container mt-4">
@@ -10,7 +11,7 @@
 
             <div class="card-body">
 
-                <form action="{{ route('trajets.update',$trajet->id) }}" method="POST">
+                <form action="{{ route('trajets.update', ['id' => $trajet->id]) }}" method="POST">
 
                     @csrf
                     @method('PUT')
@@ -20,7 +21,7 @@
                         <input type="text"
                                name="depart"
                                class="form-control"
-                               value="{{ $trajet->depart }}">
+                               value="{{ old('depart', $trajet->depart) }}">
                     </div>
 
                     <div class="mb-3">
@@ -28,7 +29,7 @@
                         <input type="text"
                                name="destination"
                                class="form-control"
-                               value="{{ $trajet->destination }}">
+                               value="{{ old('destination', $trajet->destination) }}">
                     </div>
 
                     <div class="mb-3">
@@ -36,7 +37,7 @@
                         <input type="date"
                                name="date_depart"
                                class="form-control"
-                               value="{{ $trajet->date_depart }}">
+                               value="{{ old('date_depart', $trajet->date_depart) }}">
                     </div>
 
                     <div class="mb-3">
@@ -44,7 +45,7 @@
                         <input type="time"
                                name="heure_depart"
                                class="form-control"
-                               value="{{ $trajet->heure_depart }}">
+                               value="{{ old('heure_depart', $trajet->heure_depart) }}">
                     </div>
 
                     <div class="mb-3">
@@ -52,7 +53,34 @@
                         <input type="number"
                                name="prix"
                                class="form-control"
-                               value="{{ $trajet->prix }}">
+                               value="{{ old('prix', $trajet->prix) }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Véhicule</label>
+
+                        <select name="vehicule_id"
+                                class="form-select @error('vehicule_id') is-invalid @enderror">
+
+                            <option value="">-- Sélectionner un véhicule --</option>
+
+                            @foreach($vehicules as $vehicule)
+                                <option value="{{ $vehicule->id }}"
+                                    {{ old('vehicule_id', $trajet->vehicule_id) == $vehicule->id ? 'selected' : '' }}>
+                                    {{ $vehicule->marque }}
+                                    {{ $vehicule->modele }}
+                                    - {{ $vehicule->immatriculation }}
+                                    - {{ $vehicule->nombre_places }} places
+                                </option>
+                            @endforeach
+
+                        </select>
+
+                        @error('vehicule_id')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <button class="btn btn-primary">
@@ -71,6 +99,6 @@
         </div>
 
     </div>
-</x-dash-layout>
 
+</x-dash-layout>
 

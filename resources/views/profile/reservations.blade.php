@@ -1,19 +1,15 @@
 <x-app-layout>
 
     <style>
-        :root {
-            --gold: #ffc107;
-            --gold-light: #ffd54f;
-            --dark: #0b0f19;
-            --card: #151b29;
-            --card-light: #1c2435;
-            --border: rgba(255, 193, 7, 0.18);
-            --muted: #9ca6b8;
-        }
+        /* ================================
+           PAGE
+        ================================= */
 
         .reservations-page {
             min-height: 100vh;
-            background: var(--dark);
+            background:
+                radial-gradient(circle at top right, rgba(255,193,7,.08), transparent 35%),
+                #0d0d0d;
             color: #fff;
             padding: 45px 20px 70px;
         }
@@ -23,328 +19,472 @@
             margin: auto;
         }
 
-        /* HEADER */
-        .reservations-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
+
+        /* ================================
+           HEADER PAGE
+        ================================= */
+
+        .page-title {
             margin-bottom: 35px;
         }
 
-        .header-title {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .header-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255, 193, 7, 0.12);
-            color: var(--gold);
-            font-size: 25px;
-            border: 1px solid var(--border);
-        }
-
-        .header-title h1 {
+        .page-title h1 {
             margin: 0;
-            font-size: 30px;
+            font-size: 34px;
             font-weight: 800;
-            color: #fff;
+            letter-spacing: -.5px;
         }
 
-        .header-title p {
-            margin: 5px 0 0;
-            color: var(--muted);
-            font-size: 14px;
+        .page-title h1 span {
+            color: #ffc107;
         }
 
-        .btn-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 18px;
+        .page-title p {
+            margin-top: 8px;
+            color: #8f8f8f;
+            font-size: 15px;
+        }
+
+
+        /* ================================
+           SUCCESS MESSAGE
+        ================================= */
+
+        .success-message {
+            background: rgba(25,135,84,.12);
+            border: 1px solid rgba(66,211,146,.3);
+            color: #42d392;
             border-radius: 12px;
-            color: var(--gold);
-            border: 1px solid rgba(255, 193, 7, 0.35);
-            background: rgba(255, 193, 7, 0.06);
-            text-decoration: none;
-            font-weight: 600;
-            transition: .25s ease;
+            padding: 14px 18px;
+            margin-bottom: 25px;
         }
 
-        .btn-back:hover {
-            color: #111;
-            background: var(--gold);
-            transform: translateY(-2px);
-        }
 
-        /* RESERVATION CARD */
+        /* ================================
+           CARD
+        ================================= */
+
         .reservation-card {
-            background: var(--card);
-            border: 1px solid rgba(255,255,255,.06);
-            border-radius: 20px;
-            margin-bottom: 20px;
+            position: relative;
+            height: 100%;
             overflow: hidden;
-            transition: .25s ease;
+
+            background: linear-gradient(
+                145deg,
+                #1b1b1b,
+                #141414
+            );
+
+            border: 1px solid #292929;
+            border-radius: 22px;
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,.25);
+
+            transition:
+                transform .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
         }
 
         .reservation-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(255, 193, 7, .25);
-            box-shadow: 0 12px 35px rgba(0,0,0,.25);
+            transform: translateY(-6px);
+
+            border-color: rgba(255,193,7,.65);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,.4),
+                0 0 25px rgba(255,193,7,.06);
         }
 
-        /* CARD HEADER */
-        .reservation-top {
+
+        /* ================================
+           TOP HEADER
+        ================================= */
+
+        .reservation-header {
+            padding: 21px 22px;
+
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            padding: 20px 24px;
-            background: linear-gradient(
-                135deg,
-                rgba(255,193,7,.10),
-                rgba(255,193,7,.02)
-            );
-            border-bottom: 1px solid rgba(255,255,255,.06);
+
+            gap: 15px;
+
+            border-bottom: 1px solid #292929;
+        }
+
+        .reservation-number {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reservation-icon {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: rgba(255,193,7,.12);
+            color: #ffc107;
+
+            font-size: 17px;
+        }
+
+        .reservation-header h2 {
+            margin: 0;
+
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+
+        /* ================================
+           STATUS
+        ================================= */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+
+            padding: 7px 12px;
+
+            border-radius: 30px;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        .status-confirmed {
+            background: rgba(25,135,84,.14);
+            color: #42d392;
+            border: 1px solid rgba(66,211,146,.2);
+        }
+
+        .status-pending {
+            background: rgba(255,193,7,.12);
+            color: #ffc107;
+            border: 1px solid rgba(255,193,7,.2);
+        }
+
+        .status-cancelled {
+            background: rgba(220,53,69,.12);
+            color: #ff6b7a;
+            border: 1px solid rgba(255,107,122,.2);
+        }
+
+
+        /* ================================
+           TRAJET
+        ================================= */
+
+        .route-box {
+            padding: 24px 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,193,7,.08),
+                    transparent
+                );
+
+            border-bottom: 1px solid #292929;
+        }
+
+        .route-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            color: #777;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 1px;
+
+            margin-bottom: 12px;
+        }
+
+        .route-label::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+
+            background: #ffc107;
+            border-radius: 50%;
         }
 
         .route {
             display: flex;
             align-items: center;
-            gap: 12px;
+
             font-size: 20px;
             font-weight: 800;
+
+            line-height: 1.4;
         }
 
-        .route .city {
-            color: #fff;
+        .route-city {
+            max-width: 42%;
+
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .route .arrow {
-            color: var(--gold);
-            font-size: 22px;
-        }
-
-        .reservation-number {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        /* BODY */
-        .reservation-body {
-            padding: 22px 24px;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-        }
-
-        .info-item {
-            background: rgba(255,255,255,.035);
-            border: 1px solid rgba(255,255,255,.05);
-            border-radius: 14px;
-            padding: 15px;
-        }
-
-        .info-label {
+        .route-arrow {
             display: flex;
-            align-items: center;
-            gap: 7px;
-            color: var(--muted);
-            font-size: 12px;
-            margin-bottom: 7px;
-            text-transform: uppercase;
-            letter-spacing: .4px;
-        }
-
-        .info-label i {
-            color: var(--gold);
-            font-size: 14px;
-        }
-
-        .info-value {
-            color: #fff;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        /* SEATS */
-        .places-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .place-badge {
-            display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 38px;
-            padding: 5px 9px;
-            border-radius: 8px;
-            background: rgba(255,193,7,.12);
-            color: var(--gold);
-            border: 1px solid rgba(255,193,7,.25);
-            font-size: 12px;
-            font-weight: 800;
-        }
 
-        /* BOTTOM */
-        .reservation-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            padding: 17px 24px;
-            border-top: 1px solid rgba(255,255,255,.06);
-        }
+            width: 35px;
+            height: 35px;
 
-        .total-label {
-            color: var(--muted);
-            font-size: 13px;
-        }
+            margin: 0 12px;
 
-        .total-price {
-            color: var(--gold);
-            font-size: 22px;
-            font-weight: 900;
-        }
-
-        /* STATUS */
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 7px 13px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .status.pending {
-            color: #ffc107;
-            background: rgba(255,193,7,.12);
-            border: 1px solid rgba(255,193,7,.2);
-        }
-
-        .status.confirmed {
-            color: #20c997;
-            background: rgba(32,201,151,.12);
-            border: 1px solid rgba(32,201,151,.2);
-        }
-
-        .status.cancelled {
-            color: #ff6b6b;
-            background: rgba(255,107,107,.12);
-            border: 1px solid rgba(255,107,107,.2);
-        }
-
-        /* EMPTY */
-        .empty-state {
-            text-align: center;
-            padding: 70px 20px;
-            background: var(--card);
-            border-radius: 20px;
-            border: 1px dashed rgba(255,255,255,.1);
-        }
-
-        .empty-icon {
-            width: 75px;
-            height: 75px;
-            margin: 0 auto 20px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255,193,7,.1);
-            color: var(--gold);
-            font-size: 32px;
+
+            background: rgba(255,193,7,.12);
+            color: #ffc107;
+
+            font-size: 17px;
         }
 
-        .empty-state h3 {
-            margin-bottom: 8px;
-            font-weight: 800;
+
+        /* ================================
+           INFO
+        ================================= */
+
+        .reservation-info {
+            padding: 22px;
         }
 
-        .empty-state p {
-            color: var(--muted);
-            margin-bottom: 22px;
-        }
+        .info {
+            height: 100%;
 
-        .btn-trajets {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--gold);
-            color: #111;
-            padding: 11px 20px;
+            padding: 13px 14px;
+
+            background: #202020;
+
+            border: 1px solid #292929;
             border-radius: 12px;
-            text-decoration: none;
-            font-weight: 800;
+
             transition: .25s;
         }
 
-        .btn-trajets:hover {
+        .info:hover {
+            border-color: #3a3a3a;
+            background: #232323;
+        }
+
+        .info-label {
+            color: #777;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: .5px;
+
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            color: #f5f5f5;
+
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+
+        /* ================================
+           TOTAL
+        ================================= */
+
+        .total-box {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,193,7,.13),
+                    rgba(255,193,7,.04)
+                );
+
+            border-color: rgba(255,193,7,.2);
+        }
+
+        .total {
+            color: #ffc107 !important;
+
+            font-size: 19px;
+
+            font-weight: 800;
+        }
+
+
+        /* ================================
+           FOOTER
+        ================================= */
+
+        .reservation-footer {
+            padding: 18px 22px;
+
+            border-top: 1px solid #292929;
+        }
+
+        .btn-detail {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            width: 100%;
+
+            padding: 12px 18px;
+
+            border-radius: 11px;
+
+            background: #ffc107;
             color: #111;
-            background: var(--gold-light);
+
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            overflow: hidden;
+
+            transition: .3s;
+        }
+
+        .btn-detail:hover {
+            background: #ffca2c;
+            color: #111;
+
             transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(255,193,7,.15);
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 900px) {
-            .info-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .btn-detail span {
+            transition: transform .3s;
         }
 
-        @media (max-width: 650px) {
+        .btn-detail:hover span {
+            transform: translateX(5px);
+        }
+
+
+        /* ================================
+           EMPTY
+        ================================= */
+
+        .empty-box {
+            padding: 70px 25px;
+
+            text-align: center;
+
+            background: #181818;
+
+            border: 1px solid #292929;
+            border-radius: 22px;
+        }
+
+        .empty-icon {
+            width: 70px;
+            height: 70px;
+
+            margin: 0 auto 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 20px;
+
+            background: rgba(255,193,7,.1);
+            color: #ffc107;
+
+            font-size: 30px;
+        }
+
+        .empty-box h3 {
+            margin-bottom: 8px;
+
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .empty-box p {
+            margin: 0;
+
+            color: #777;
+        }
+
+
+        /* ================================
+           RESPONSIVE
+        ================================= */
+
+        @media (max-width: 767px) {
+
             .reservations-page {
-                padding: 30px 12px 50px;
+                padding: 30px 15px 50px;
             }
 
-            .reservations-header {
+            .page-title h1 {
+                font-size: 28px;
+            }
+
+            .reservation-header {
                 align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .header-title h1 {
-                font-size: 24px;
-            }
-
-            .btn-back {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .reservation-top {
-                align-items: flex-start;
-                flex-direction: column;
             }
 
             .route {
                 font-size: 17px;
             }
 
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
+            .route-arrow {
+                width: 30px;
+                height: 30px;
 
-            .reservation-bottom {
-                align-items: flex-start;
+                margin: 0 7px;
+            }
+        }
+
+
+        @media (max-width: 480px) {
+
+            .reservation-header {
                 flex-direction: column;
             }
 
-            .total-price {
-                font-size: 20px;
+            .status {
+                align-self: flex-start;
+            }
+
+            .route-city {
+                max-width: 40%;
+            }
+
+            .reservation-info {
+                padding: 17px;
+            }
+
+            .reservation-footer {
+                padding: 15px 17px;
             }
         }
     </style>
@@ -354,226 +494,247 @@
 
         <div class="reservations-container">
 
-            {{-- HEADER --}}
-            <div class="reservations-header">
 
-                <div class="header-title">
+            <div class="page-title">
 
-                    <div class="header-icon">
-                        <i class="bi bi-ticket-perforated-fill"></i>
-                    </div>
+                <h1>
+                    Mes <span>réservations</span>
+                </h1>
 
-                    <div>
-                        <h1>Mes réservations</h1>
-                        <p>Retrouvez ici toutes vos réservations de trajets</p>
-                    </div>
-
-                </div>
-
-                <a href="{{ route('profil') }}" class="btn-back">
-                    <i class="bi bi-arrow-left"></i>
-                    Retour au profil
-                </a>
+                <p>
+                    Retrouvez ici toutes vos réservations de transport.
+                </p>
 
             </div>
 
 
-            {{-- LISTE --}}
-            @if($reservations->count() > 0)
+            @if(session('success'))
 
-                @foreach($reservations as $reservation)
+                <div class="success-message">
+                    ✓ {{ session('success') }}
+                </div>
 
-                    <div class="reservation-card">
+            @endif
 
-                        {{-- TOP --}}
-                        <div class="reservation-top">
 
-                            <div>
+            @if($reservations->isEmpty())
 
-                                <div class="route">
-
-                                    <span class="city">
-                                        {{ $reservation->trajet->depart }}
-                                    </span>
-
-                                    <span class="arrow">
-                                        <i class="bi bi-arrow-right"></i>
-                                    </span>
-
-                                    <span class="city">
-                                        {{ $reservation->trajet->destination }}
-                                    </span>
-
-                                </div>
-
-                                <div class="reservation-number">
-                                    Réservation #{{ $reservation->id }}
-                                </div>
-
-                            </div>
-
-
-                            {{-- STATUT --}}
-                            @if($reservation->statut === 'en_attente')
-
-                                <span class="status pending">
-                                    <i class="bi bi-clock"></i>
-                                    En attente
-                                </span>
-
-                            @elseif($reservation->statut === 'confirmee')
-
-                                <span class="status confirmed">
-                                    <i class="bi bi-check-circle"></i>
-                                    Confirmée
-                                </span>
-
-                            @else
-
-                                <span class="status cancelled">
-                                    <i class="bi bi-x-circle"></i>
-                                    Annulée
-                                </span>
-
-                            @endif
-
-                        </div>
-
-
-                        {{-- BODY --}}
-                        <div class="reservation-body">
-
-                            <div class="info-grid">
-
-                                {{-- DATE --}}
-                                <div class="info-item">
-
-                                    <div class="info-label">
-                                        <i class="bi bi-calendar-event"></i>
-                                        Date
-                                    </div>
-
-                                    <div class="info-value">
-                                        {{ \Carbon\Carbon::parse($reservation->trajet->date_depart)->format('d/m/Y') }}
-                                    </div>
-
-                                </div>
-
-
-                                {{-- HEURE --}}
-                                <div class="info-item">
-
-                                    <div class="info-label">
-                                        <i class="bi bi-clock"></i>
-                                        Heure
-                                    </div>
-
-                                    <div class="info-value">
-                                        {{ \Carbon\Carbon::parse($reservation->trajet->heure_depart)->format('H:i') }}
-                                    </div>
-
-                                </div>
-
-
-                                {{-- PLACES --}}
-                                <div class="info-item">
-
-                                    <div class="info-label">
-                                        <i class="bi bi-grid-3x3-gap"></i>
-                                        Places
-                                    </div>
-
-                                    <div class="places-list">
-
-                                        @php
-                                            $places = json_decode($reservation->places, true) ?? [];
-                                        @endphp
-
-                                        @foreach($places as $place)
-
-                                            <span class="place-badge">
-                                                {{ $place }}
-                                            </span>
-
-                                        @endforeach
-
-                                    </div>
-
-                                </div>
-
-
-                                {{-- TELEPHONE --}}
-                                <div class="info-item">
-
-                                    <div class="info-label">
-                                        <i class="bi bi-telephone"></i>
-                                        Téléphone
-                                    </div>
-
-                                    <div class="info-value">
-                                        {{ $reservation->telephone }}
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        {{-- BOTTOM --}}
-                        <div class="reservation-bottom">
-
-                            <div>
-
-                                <div class="total-label">
-                                    Montant total
-                                </div>
-
-                                <div class="total-price">
-                                    {{ number_format($reservation->montant_total, 0, ',', ' ') }}
-                                    Ar
-                                </div>
-
-                            </div>
-
-                            <div class="text-muted small">
-
-                                <i class="bi bi-shield-check text-warning"></i>
-
-                                Réservation sécurisée
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                @endforeach
-
-            @else
-
-                {{-- AUCUNE RESERVATION --}}
-                <div class="empty-state">
+                <div class="empty-box">
 
                     <div class="empty-icon">
-                        <i class="bi bi-ticket-perforated"></i>
+                        🚌
                     </div>
 
-                    <h3>Aucune réservation</h3>
+                    <h3>
+                        Aucune réservation
+                    </h3>
 
                     <p>
                         Vous n'avez pas encore effectué de réservation.
                     </p>
 
-                    <a href="{{ route('trajets') }}" class="btn-trajets">
-                        <i class="bi bi-search"></i>
-                        Voir les trajets
-                    </a>
+                </div>
+
+
+            @else
+
+
+                <div class="row g-4">
+
+                    @foreach($reservations as $reservation)
+
+                        <div class="col-lg-6">
+
+
+                            <div class="reservation-card">
+
+                                <div class="reservation-header">
+
+                                    <div class="reservation-number">
+
+                                        <div class="reservation-icon">
+                                            🚌
+                                        </div>
+
+                                        <h2>
+                                            Réservation #{{ $reservation->id }}
+                                        </h2>
+
+                                    </div>
+
+
+                                    @if($reservation->status === 'confirmed')
+
+                                        <span class="status status-confirmed">
+                                            ✓ Confirmée
+                                        </span>
+
+                                    @elseif($reservation->status === 'cancelled')
+
+                                        <span class="status status-cancelled">
+                                            ✕ Annulée
+                                        </span>
+
+                                    @else
+
+                                        <span class="status status-pending">
+                                            ⏳ En attente
+                                        </span>
+
+                                    @endif
+
+                                </div>
+
+                                <div class="route-box">
+
+                                    <div class="route-label">
+                                        Trajet
+                                    </div>
+
+                                    <div class="route">
+
+                                        <span class="route-city">
+                                            {{ $reservation->trajet->depart ?? '-' }}
+                                        </span>
+
+                                        <span class="route-arrow">
+                                            →
+                                        </span>
+
+                                        <span class="route-city">
+                                            {{ $reservation->trajet->destination ?? '-' }}
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="reservation-info">
+
+                                    <div class="row g-3">
+
+
+
+                                        <div class="col-6">
+
+                                            <div class="info">
+
+                                                <div class="info-label">
+                                                    📅 Date
+                                                </div>
+
+                                                <div class="info-value">
+                                                    {{ $reservation->trajet->date_depart ?? '-' }}
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-6">
+
+                                            <div class="info">
+
+                                                <div class="info-label">
+                                                    🕐 Heure
+                                                </div>
+
+                                                <div class="info-value">
+                                                    {{ $reservation->trajet->heure_depart ?? '-' }}
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="col-6">
+
+                                            <div class="info">
+
+                                                <div class="info-label">
+                                                    💺 Places
+                                                </div>
+
+                                                <div class="info-value">
+                                                    {{ $reservation->places ?? '-' }}
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="col-6">
+
+                                            <div class="info">
+
+                                                <div class="info-label">
+                                                    👥 Nombre
+                                                </div>
+
+                                                <div class="info-value">
+                                                    {{ $reservation->nombre_places }}
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="col-12">
+
+                                            <div class="info total-box">
+
+                                                <div class="info-label">
+                                                    💰 Montant total
+                                                </div>
+
+                                                <div class="info-value total">
+
+                                                    {{ number_format($reservation->montant_total, 0, ',', ' ') }}
+                                                    Ar
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+
+
+
+                                <div class="reservation-footer">
+
+                                    <a href="{{ route('reservations.show', $reservation) }}"
+                                       class="btn-detail">
+
+                                        Voir les détails
+
+                                        <span>→</span>
+
+                                    </a>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                    @endforeach
 
                 </div>
 
             @endif
+
 
         </div>
 

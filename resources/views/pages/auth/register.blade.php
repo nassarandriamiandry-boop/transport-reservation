@@ -1,129 +1,172 @@
-<x-auth-layout title="inscription">
+<x-auth-layout title="Inscription">
 
-        <div class="register-card">
-            <!-- En-tête -->
-            <div class="register-header">
-                <h2><i class="bi bi-star-fill"></i> Créer un compte</h2>
-                <p>Inscrivez-vous pour accéder à nos services</p>
-                <div class="star-decoration"><= 🚐 =></div>
-            </div>
+    <div class="register-card">
 
-            <x-success-message key="success"/>
+        <div class="register-header">
+            <h2>
+                <i class="fa-solid fa-star"></i>
+                Créer un compte
+            </h2>
 
-                @session('success')
-                    <script>
-                        swal.fire({
-                        position:"center",
-                        icon:"success",
-                        title:"Ajout avec success",
-                        showConfirmButton: false,
-                        timer: 1500
-                    })
-                    </script>
-                @endsession
+            <p>Inscrivez-vous pour accéder à nos services</p>
 
-            <!-- Formulaire -->
-            <form action="{{ route('register') }}" method="POST">
-                @csrf
-                @method('POST')
-                <!-- Ligne : Nom + Prénom (2 colonnes) -->
-                <div class="row g-2">
-                    <div class="col-md-6">
-                        <div class="form-floating">
-                            <input
+            <div class="star-decoration">🚐</div>
+        </div>
+
+        <x-success-message key="success"/>
+
+        @session('success')
+            <script>
+                swal.fire({
+                    position: "center",
+                    icon: "success",
+                    title: "Ajout avec succès",
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+            </script>
+        @endsession
+
+        <form action="{{ route('register') }}" method="POST">
+            @csrf
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
                             type="text"
                             name="name"
-                            class="form-control"
                             id="nom"
-                            placeholder=""
-                            value="{{ old('name') ?? "" }}">
-                            <label for="nom"><i class="bi bi-person"></i> Nom</label>
+                            class="form-input"
+                            placeholder=" "
+                            value="{{ old('name') }}"
+                        >
 
-                            <x-error-input name="name" />
-
-                        </div>
+                        <label for="nom" class="form-label">
+                            Nom
+                        </label>
                     </div>
-                    <div class="col-md-6">
-                        <div class="form-floating">
-                            <input
+
+                    <x-error-input name="name"/>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
                             type="text"
                             name="firstname"
-                            class="form-control"
                             id="prenom"
-                            placeholder=""
-                            value="{{ old('firstname') ?? "" }}">
-                            <label for="prenom"><i class="bi bi-person"></i> Prénom</label>
+                            class="form-input"
+                            placeholder=" "
+                            value="{{ old('firstname') }}"
+                        >
 
-                            <x-error-input name="firstname" />
-
-                        </div>
+                        <label for="prenom" class="form-label">
+                            Prénom
+                        </label>
                     </div>
+
+                    <x-error-input name="firstname"/>
                 </div>
 
-                <!-- Adresse email -->
-                <div class="form-floating">
+            </div>
+
+            <div class="form-group">
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-envelope"></i>
+
                     <input
-                    type="email"
-                    name="email"
-                    class="form-control"
-                    id="email"
-                    placeholder=""
-                    value="{{ old('email') ?? "" }}">
-                    <label for="email"><i class="bi bi-envelope"></i> Adresse email</label>
-
-                        <x-error-input name="email" />
-
-                </div>
-
-                <!-- Mot de passe -->
-                <div class="form-floating">
-                    <input
-                    type="password"
-                    name="password"
-                    class="form-control"
-                    id="password"
-                    placeholder=""
-                    value="{{ old('password') ?? "" }}">
-                    <label for="password"><i class="bi bi-lock"></i> Mot de passe</label>
-
-                        <x-error-input name="password" />
-
-                </div>
-                <div class="password-hint">
-                    <i class="bi bi-info-circle"></i> Minimum 6 caractères
-                </div>
-
-                <!-- Confirmation mot de passe -->
-                <div class="form-floating">
-                    <input
-                    type="password"
-                    class="form-control"
-                    id="confirmPassword"
-                    placeholder="" name="password_confirmation"
+                        type="email"
+                        name="email"
+                        id="email"
+                        class="form-input"
+                        placeholder=" "
+                        value="{{ old('email') }}"
                     >
-                    <label for="confirmPassword"><i class="bi bi-lock-fill"></i> Confirmer le mot de passe</label>
-                </div>
 
-                <!-- Conditions générales -->
-                <div class="form-check mb-3 mt-2">
-                    <input class="form-check-input" type="checkbox" id="terms">
-                    <label class="form-check-label" for="terms">
-                        J'accepte les <a href="#" class="text-decoration-none">conditions générales</a>
+                    <label for="email" class="form-label">
+                        Adresse email
                     </label>
                 </div>
 
-                <!-- Bouton d'inscription -->
-                <button type="submit" class="btn btn-register">
-                    <i class="bi bi-person-plus"></i> S'inscrire
-                </button>
-            </form>
-
-            <!-- Lien vers connexion -->
-            <div class="login-link">
-                Vous avez déjà un compte ? <a href="{{route('login')}}">Se connecter</a>
+                <x-error-input name="email"/>
             </div>
+
+            <div class="form-group">
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        class="form-input"
+                        placeholder=" "
+                    >
+
+                    <label for="password" class="form-label">
+                        Mot de passe
+                    </label>
+                </div>
+
+                <x-error-input name="password"/>
+            </div>
+
+            <div class="password-hint">
+                <i class="fa-solid fa-circle-info"></i>
+                Minimum 6 caractères
+            </div>
+
+            <div class="form-group">
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        name="password_confirmation"
+                        id="confirmPassword"
+                        class="form-input"
+                        placeholder=" "
+                    >
+
+                    <label for="confirmPassword" class="form-label">
+                        Confirmer le mot de passe
+                    </label>
+                </div>
+            </div>
+
+            <div class="terms">
+                <input
+                    type="checkbox"
+                    id="terms"
+                    required
+                >
+
+                <label for="terms">
+                    J'accepte les
+                    <a href="#">conditions générales</a>
+                </label>
+            </div>
+
+            <button type="submit" class="btn-register">
+                <i class="fa-solid fa-user-plus"></i>
+                S'inscrire
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Vous avez déjà un compte ?
+            <a href="{{ route('login') }}">
+                Se connecter
+            </a>
         </div>
 
+    </div>
+
 </x-auth-layout>
-
-

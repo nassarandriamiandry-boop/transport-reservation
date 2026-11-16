@@ -18,7 +18,6 @@ class ProfileController extends Controller
         ]);
     }
 
-
     public function reservations()
     {
         $reservations = Auth::user()
@@ -27,14 +26,24 @@ class ProfileController extends Controller
             ->latest()
             ->get();
 
-
         return view('profile.reservations', [
             'reservations' => $reservations
         ]);
     }
 
 
+    public function reservationShow(Reservation $reservation)
+    {
+        if ($reservation->user_id !== Auth::id()) {
+            abort(403);
+        }
 
+        $reservation->load('trajet');
+
+        return view('profile.reservation-show', [
+            'reservation' => $reservation
+        ]);
+    }
 
     public function edit()
     {
@@ -45,27 +54,24 @@ class ProfileController extends Controller
         ]);
     }
 
-
     public function update(Request $request)
     {
-
         $user = Auth::user();
 
-
         $request->validate([
-
-            'nom' => 'required',
-            'prenom' => 'required',
-            'email' => 'required|email'
-
+            'nom' => 'required|string|max:255',
+            'prenom' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
         ]);
 
+        $user->nom = $request->nom;
+        $user->prenom = $request->prenom;
+        $user->email = $request->email;
 
+        $user->save();
 
         return redirect()
             ->route('profil')
-            ->with('success','Profil modifié avec succès');
-
+            ->with('success', 'Profil modifié avec succès');
     }
-
 }

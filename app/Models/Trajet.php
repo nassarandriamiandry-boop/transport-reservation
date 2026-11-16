@@ -14,15 +14,12 @@ class Trajet extends Model
         'destination',
         'date_depart',
         'heure_depart',
-        'prix'
+        'prix',
+        'vehicule_id',
     ];
 
-
-    /**
-     * Relation Trajet -> Reservations
-     */
-    public function reservations()
+    public function vehicule()
     {
-        return $this->hasMany(Reservation::class);
+        return $this->belongsTo(Vehicule::class);
     }
 }

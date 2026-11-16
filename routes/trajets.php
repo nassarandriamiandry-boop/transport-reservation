@@ -4,7 +4,6 @@ use App\Http\Controllers\TrajetController;
 use Illuminate\Support\Facades\Route;
 
 
-// CLIENT - affichage des trajets
 Route::get('/trajets', [TrajetController::class, 'front'])
     ->name('trajets');
 
@@ -12,12 +11,11 @@ Route::get('/trajets/{id}', [TrajetController::class, 'show'])
     ->name('trajets.show');
 
 
-// ADMIN - gestion des trajets
 Route::get('/admin/trajets', [TrajetController::class, 'index'])
     ->name('trajets.index');
 
 
-// CRUD admin
+
 Route::get('/admin/trajets/create', [TrajetController::class, 'create'])
     ->name('trajets.create');
 

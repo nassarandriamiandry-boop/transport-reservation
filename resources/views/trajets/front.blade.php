@@ -104,7 +104,7 @@ body {
 /* ===== BOUTON DETAIL ===== */
 
 .btn-detail-trajet {
-    background: linear-gradient(135deg, #ff9800, #ffc107);
+    background: linear-gradient(135deg, #ff990082, #ffc107);
     color: #111;
 
     padding: 12px 28px;

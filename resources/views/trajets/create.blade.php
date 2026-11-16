@@ -13,31 +13,85 @@
                 <form action="{{ route('trajets.store') }}" method="POST">
 
                     @csrf
-                    @method('POST')
 
                     <div class="mb-3">
                         <label>Départ</label>
-                        <input type="text" name="depart" class="form-control">
+                        <input
+                            type="text"
+                            name="depart"
+                            class="form-control"
+                            value="{{ old('depart') }}"
+                        >
                     </div>
 
                     <div class="mb-3">
                         <label>Destination</label>
-                        <input type="text" name="destination" class="form-control">
+                        <input
+                            type="text"
+                            name="destination"
+                            class="form-control"
+                            value="{{ old('destination') }}"
+                        >
                     </div>
 
                     <div class="mb-3">
                         <label>Date</label>
-                        <input type="date" name="date_depart" class="form-control">
+                        <input
+                            type="date"
+                            name="date_depart"
+                            class="form-control"
+                            value="{{ old('date_depart') }}"
+                        >
                     </div>
 
                     <div class="mb-3">
                         <label>Heure</label>
-                        <input type="time" name="heure_depart" class="form-control">
+                        <input
+                            type="time"
+                            name="heure_depart"
+                            class="form-control"
+                            value="{{ old('heure_depart') }}"
+                        >
                     </div>
 
                     <div class="mb-3">
                         <label>Prix</label>
-                        <input type="number" name="prix" class="form-control">
+                        <input
+                            type="number"
+                            name="prix"
+                            class="form-control"
+                            value="{{ old('prix') }}"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Véhicule</label>
+
+                        <select
+                            name="vehicule_id"
+                            class="form-select @error('vehicule_id') is-invalid @enderror"
+                        >
+                            <option value="">-- Sélectionner un véhicule --</option>
+
+                            @foreach($vehicules as $vehicule)
+                                <option
+                                    value="{{ $vehicule->id }}"
+                                    {{ old('vehicule_id') == $vehicule->id ? 'selected' : '' }}
+                                >
+                                    {{ $vehicule->marque }}
+                                    {{ $vehicule->modele }}
+                                    - {{ $vehicule->immatriculation }}
+                                    - {{ $vehicule->nombre_places }} places
+                                </option>
+                            @endforeach
+
+                        </select>
+
+                        @error('vehicule_id')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <button class="btn btn-success">
@@ -45,7 +99,7 @@
                     </button>
 
                     <a href="{{ route('trajets.index') }}"
-                        class="btn btn-secondary">
+                       class="btn btn-secondary">
                         Retour
                     </a>
 
@@ -56,7 +110,5 @@
         </div>
 
     </div>
+
 </x-dash-layout>
-
-
-

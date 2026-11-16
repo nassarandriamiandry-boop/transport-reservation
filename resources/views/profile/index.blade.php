@@ -359,7 +359,6 @@
 
     <div class="dashboard-wrapper">
 
-        {{-- SIDEBAR --}}
         <aside class="profile-sidebar">
 
             <div class="profile-user">
@@ -396,7 +395,7 @@
                     Historique
                 </a>
 
-                <a href="#">
+                <a href="{{ route('notifications.index') }}">
                     <i class="fa-solid fa-bell"></i>
                     Notifications
                 </a>
@@ -416,8 +415,6 @@
 
         </aside>
 
-
-        {{-- DETAILS --}}
         <main class="profile-details">
 
             <div class="dashboard-title">
@@ -433,7 +430,6 @@
             </div>
 
 
-            {{-- STATISTIQUES --}}
             <div class="stats-wrapper">
 
                 <div class="stat-card">
@@ -476,8 +472,6 @@
 
             </div>
 
-
-            {{-- PROCHAINE RESERVATION --}}
             <div class="dashboard-card">
 
                 <div class="dashboard-card-title">
@@ -548,8 +542,6 @@
 
             </div>
 
-
-            {{-- HISTORIQUE --}}
             <div class="dashboard-card">
 
                 <div class="dashboard-card-title">
@@ -644,8 +636,6 @@
 
             </div>
 
-
-            {{-- ACTIONS --}}
             <div class="dashboard-card">
 
                 <div class="dashboard-card-title">
