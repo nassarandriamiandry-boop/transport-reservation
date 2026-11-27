@@ -39,8 +39,8 @@
                 color: var(--text-light);
                 font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
                 min-height: 100vh;
-                display: flex;
-                flex-direction: column;
+                /* display: flex;
+                flex-direction: column; */
             }
 
             /* ============================================
@@ -792,6 +792,52 @@
             ::-webkit-scrollbar-thumb:hover {
                 background: #e6c200;
             }
+
+            /* NAVBAR TRANSITGO */
+        nav {
+            background: #111b30 !important;
+            border-bottom: 1px solid rgba(255, 215, 0, .2) !important;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .2);
+        }
+
+        nav a {
+            transition: .25s ease;
+        }
+
+        nav a:hover {
+            color: #ffd700 !important;
+        }
+
+        nav .text-gray-900,
+        nav .text-gray-800 {
+            color: #ffffff !important;
+        }
+
+        /* Menu actif */
+        nav a[aria-current="page"] {
+            color: #ffd700 !important;
+            border-color: #ffd700 !important;
+        }
+
+        /* Bouton menu mobile */
+        nav button {
+            color: #ffd700 !important;
+        }
+
+        /* Dropdown */
+        nav [role="menu"] {
+            background: #151f35 !important;
+            border: 1px solid rgba(255, 215, 0, .2);
+        }
+
+        nav [role="menu"] a {
+            color: #ffffff !important;
+        }
+
+        nav [role="menu"] a:hover {
+            background: rgba(255, 215, 0, .1) !important;
+            color: #ffd700 !important;
+        }
         </style>
     </head>
     <body>

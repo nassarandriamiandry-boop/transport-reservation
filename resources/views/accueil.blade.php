@@ -78,6 +78,20 @@
         border: 1px solid rgba(255,255,255,.08);
     }
 
+    .btn-primary {
+        background: linear-gradient(90deg, #ffcc007c, #ffd900);
+        width: 100%;
+        color: #111;
+        padding: 12px 28px;
+        border-radius: 50px;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: .3s;
+    }
+
     .hero-badges span i {
         color: #ffb400;
     }
@@ -205,69 +219,87 @@
 </section>
 
 
-<section class="search-section anim-fade delay-3">
 
+<section class="search-section anim-fade delay-3">
     <div class="search-card">
 
-        <div class="search-row">
+        <form action="{{ route('trajets.recherche') }}" method="GET">
 
-            <div class="form-group">
+            <div class="search-row">
 
-                <label>
-                    <i class="fas fa-map-pin"></i>
-                    Départ
-                </label>
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-map-pin"></i>
+                        ville de départ
+                    </label>
 
-                <input
-                    class="form-control"
-                    placeholder="Ville, adresse..."
-                />
+                    <input
+                        type="text"
+                        name="depart"
+                        class="form-control"
+                        placeholder="Toerana iaingana..."
+                        value="{{ request('depart') }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-flag-checkered"></i>
+                        ville de destination
+                    </label>
+
+                    <input
+                        type="text"
+                        name="destination"
+                        class="form-control"
+                        placeholder="Toerana haleha..."
+                        value="{{ request('destination') }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-calendar"></i>
+                        date de départ
+                    </label>
+
+                    <input
+                        type="date"
+                        name="date_depart"
+                        class="form-control"
+                        min="{{ date('Y-m-d') }}"
+                        value="{{ request('date_depart') }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-users"></i>
+                        nombre de places
+                    </label>
+
+                    <input
+                        type="number"
+                        name="nombre_places"
+                        class="form-control"
+                        min="1"
+                        placeholder="Isan'ny toerana"
+                        value="{{ request('nombre_places') }}"
+                    >
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-search"></i>
+                    Rechercher
+                </button>
 
             </div>
 
-
-            <div class="form-group">
-
-                <label>
-                    <i class="fas fa-flag-checkered"></i>
-                    Arrivée
-                </label>
-
-                <input
-                    class="form-control"
-                    placeholder="Ville, adresse..."
-                />
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label>
-                    <i class="fas fa-calendar"></i>
-                    Date
-                </label>
-
-                <input
-                    class="form-control"
-                    type="date"
-                />
-
-            </div>
-
-
-            <button class="btn-primary">
-
-                <i class="fas fa-search"></i>
-                Rechercher
-
-            </button>
-
-        </div>
+        </form>
 
     </div>
-
 </section>
+
 
 
 <section class="services anim-fade delay-2">

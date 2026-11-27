@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/trajets', [TrajetController::class, 'front'])
     ->name('trajets');
 
+Route::get('/trajets/recherche', [TrajetController::class, 'recherche'])
+    ->name('trajets.recherche');
+
 Route::get('/trajets/{id}', [TrajetController::class, 'show'])
     ->name('trajets.show');
 

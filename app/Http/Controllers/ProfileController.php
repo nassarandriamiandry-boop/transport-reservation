@@ -10,13 +10,53 @@ class ProfileController extends Controller
 {
 
     public function index()
-    {
-        $user = Auth::user();
+{
+    $user = Auth::user();
 
-        return view('profile.index', [
-            'user' => $user
-        ]);
-    }
+    // Maka ny réservations rehetra an'ilay utilisateur
+    $reservations = $user->reservations()
+        ->with('trajet')
+        ->latest()
+        ->get();
+
+    // Isan'ny réservations rehetra
+    $totalReservations = $user->reservations()->count();
+
+    // Isan'ny trajets efa lasa sy voamarina
+    $trajetsTermines = $user->reservations()
+        ->where('status', 'confirmed')
+        ->whereHas('trajet', function ($query) {
+            $query->whereDate('date_depart', '<', now()->toDateString());
+        })
+        ->count();
+
+    // Totalin'ny vola efa naloa
+    $totalDepense = $user->reservations()
+        ->where('payment_status', 'paid')
+        ->sum('montant_total');
+
+    // Réservation manaraka
+    $nextReservation = $user->reservations()
+        ->with('trajet')
+        ->whereIn('status', ['pending', 'confirmed'])
+        ->whereHas('trajet', function ($query) {
+            $query->whereDate('date_depart', '>=', now()->toDateString());
+        })
+        ->whereHas('trajet')
+        ->join('trajets', 'reservations.trajet_id', '=', 'trajets.id')
+        ->orderBy('trajets.date_depart')
+        ->orderBy('trajets.heure_depart')
+        ->select('reservations.*')
+        ->first();
+
+    return view('profile.index')
+        ->with('user', $user)
+        ->with('reservations', $reservations)
+        ->with('totalReservations', $totalReservations)
+        ->with('trajetsTermines', $trajetsTermines)
+        ->with('totalDepense', $totalDepense)
+        ->with('nextReservation', $nextReservation);
+}
 
     public function reservations()
     {
